@@ -1,0 +1,14 @@
+{
+	"name": "matriz-pdf-skill",
+	"description": "Skill de Claude para generar guías de prueba en PDF a partir de matrices de requerimientos.",
+	"owner": {
+		"name": "TheWebChimp"
+	},
+	"plugins": [
+		{
+			"name": "matriz-pdf",
+			"source": "./",
+			"description": "Guía de prueba en PDF de una matriz de requerimientos (.xlsx), con estado por requerimiento, pasos para probar y matriz de respuesta."
+		}
+	]
+}

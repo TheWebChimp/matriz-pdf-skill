@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Guía de prueba · Matriz Asistente Tienda Ejemplo Ventas</title>
+<style>@page { size: Letter; margin: 14mm 13mm 16mm; }
+body { font-family: 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif; color: #1f2937; font-size: 10.5pt; line-height: 1.38; }
+h1 { font-size: 20pt; margin: 0 0 2px; }
+.subt { color: #6b7280; margin: 0 0 14px; }
+h2 { font-size: 13.5pt; margin: 18px 0 8px; padding-bottom: 3px; border-bottom: 2px solid #111827; break-after: avoid; }
+h2 small { color: #6b7280; font-weight: 400; }
+h3 { font-size: 11.5pt; margin: 12px 0 4px; }
+a { color: #1d4ed8; }
+.intro li { margin: 3px 0; }
+.resumen { margin: 0 0 10px; font-size: 10pt; }
+.bloque-intro { margin: 0 0 9px; font-size: 10pt; color: #374151; }
+.leyenda { border: 1px solid #fca5a5; border-left: 5px solid #dc2626; background: #fef2f2; border-radius: 6px; padding: 8px 11px; margin: 10px 0 4px; color: #7f1d1d; }
+
+/* Tarjeta por requerimiento */
+.fila { border: 1px solid #d1d5db; border-left: 5px solid #374151; border-radius: 6px; padding: 8px 11px; margin-bottom: 9px; break-inside: avoid; }
+.cab { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; }
+.id { font-weight: 700; font-size: 11.5pt; }
+.mod { color: #6b7280; font-size: 8.5pt; }
+.quien { margin-left: auto; font-size: 8.5pt; background: #eef2ff; color: #3730a3; padding: 1px 7px; border-radius: 99px; font-weight: 600; }
+.req { margin: 3px 0 5px; font-weight: 500; }
+.datos { margin: 2px 0 4px; font-size: 9.5pt; background: #f9fafb; padding: 3px 6px; border-radius: 4px; }
+.sub { margin: 5px 0 1px; font-size: 8pt; text-transform: uppercase; letter-spacing: .04em; color: #6b7280; font-weight: 600; }
+.lead { margin: 1px 0 2px; font-size: 10pt; }
+ol { margin: 0 0 2px; padding-left: 20px; }
+ol li { margin: 1px 0; }
+.msg { font-family: Consolas, Menlo, 'DejaVu Sans Mono', monospace; font-size: 9.5pt; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 4px; padding: 0 5px; }
+.espera { margin: 0; font-size: 9.8pt; }
+.valida { margin: 4px 0 0; padding: 5px 8px; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 5px; font-size: 9.6pt; }
+.hoy { margin: 4px 0 0; padding: 5px 8px; background: #fffbeb; border: 1px solid #fde68a; border-radius: 5px; font-size: 9.6pt; }
+.nota { margin: 4px 0 0; font-size: 9.4pt; color: #374151; font-style: italic; }
+.marca { display: flex; gap: 16px; margin-top: 7px; padding-top: 6px; border-top: 1px dashed #d1d5db; font-size: 10pt; }
+.marca .linea { flex: 1; border-bottom: 1px solid #9ca3af; color: #6b7280; }
+
+/* Estados */
+.badge { font-size: 8pt; padding: 1px 7px; border-radius: 99px; font-weight: 600; }
+.fila.C { border-left-color: #0f766e; } .badge.C { background: #ccfbf1; color: #115e59; }
+.fila.F { border-left-color: #16a34a; } .badge.F { background: #dcfce7; color: #166534; }
+.fila.P { border-left-color: #ca8a04; } .badge.P { background: #fef9c3; color: #854d0e; }
+.fila.N { border-left-color: #dc2626; } .badge.N { background: #fee2e2; color: #991b1b; }
+.fila.N .hoy { background: #fef2f2; border-color: #fecaca; }
+.fila.B { border-left-color: #6b7280; } .badge.B { background: #e5e7eb; color: #374151; }
+.fila.L { border-left-color: #2563eb; } .badge.L { background: #dbeafe; color: #1e40af; }
+.fila.L .hoy { background: #eff6ff; border-color: #bfdbfe; }
+.fila.X { border-left-color: #9ca3af; } .badge.X { background: #f3f4f6; color: #4b5563; }
+.fila.E { border-left-color: #7c3aed; } .badge.E { background: #ede9fe; color: #5b21b6; }
+
+/* Tablas */
+table.pend { border-collapse: collapse; font-size: 9.2pt; width: 100%; }
+table.pend th, table.pend td { border: 1px solid #d1d5db; padding: 4px 6px; text-align: left; vertical-align: top; }
+table.pend th { background: #f3f4f6; }
+table.pend thead { display: table-header-group; }
+table.pend tr { break-inside: avoid; }
+table.pend .badge { font-size: 7.5pt; }
+table.tel { border-collapse: collapse; margin: 6px 0 10px; font-size: 10pt; }
+table.tel th, table.tel td { border: 1px solid #d1d5db; padding: 4px 8px; text-align: left; }
+table.tel th { background: #f3f4f6; }
+table.firmas td { height: 26px; min-width: 90px; }
+.nowrap { white-space: nowrap; }
+</style></head><body><h1>Guía de prueba · Matriz Asistente Tienda Ejemplo Ventas</h1><p class="subt">Asistente Tienda Ejemplo · Proveedor Ejemplo · 10 de noviembre de 2026 · 11 requerimientos</p><p class="resumen">Estado de hoy: <span class="badge C">Ya validado</span> 1 · <span class="badge F">Funciona</span> 3 · <span class="badge P">Parcial</span> 2 · <span class="badge N">No funciona</span> 1 · <span class="badge B">Bloqueado por insumo</span> 1 · <span class="badge L">Listo antes de la sesión</span> 1 · <span class="badge E">Segunda entrega</span> 2</p><h3>Cómo usar esta guía</h3><ul class="intro"><li><b>Qué es:</b> cada requerimiento de la matriz con los pasos exactos para probarlo, lo que debe pasar y casillas para marcar el resultado, igual que en la matriz.</li><li><b>Estado de hoy:</b> cada requerimiento dice si ya <b>funciona</b>, si funciona en <b>parte</b> (y qué le falta), si espera un <b>dato o decisión</b> o si queda <b>listo antes de la sesión</b>.</li><li>Los textos en <span class="msg">verde</span> se escriben tal cual.</li><li><b>Panel:</b> <a href="https://panel.ejemplo.com">https://panel.ejemplo.com</a>, con su usuario. Si una pantalla no le aparece, pídanos el acceso.</li><li><b>Empezar de cero:</b> antes de cada requerimiento que lo indique, escriba <span class="msg">/reset</span>. El asistente olvida la conversación anterior.</li><li><b>Datos de prueba:</b> use un correo distinto en cada prospecto nuevo (ana+1@ejemplo.com, ana+2@ejemplo.com…).</li></ul><h2>1. Por WhatsApp, como cliente <small>(4)</small></h2>
+<p class="bloque-intro">Desde su celular, escriba al WhatsApp del asistente como si fuera un cliente.</p>
+<div class="fila F">
+<div class="cab"><span class="id">VEN-01.1</span><span class="badge F">Funciona</span><span class="mod">REQ-01 · Catálogo</span><span class="quien">Ana</span></div>
+<p class="req">El asistente da precio, colores y enlace del producto que el cliente nombra.</p>
+<p class="sub">Cómo probar</p><p class="lead">Desde el celular de <b>Ana</b>, por WhatsApp al asistente:</p><ol><li>Escriba: <span class="msg">/reset</span></li><li>Escriba: <span class="msg">Hola, ¿cuánto cuesta la bicicleta Urbana 300?</span></li></ol>
+<p class="sub">Qué debe pasar</p><p class="espera">Da el precio de referencia, los colores disponibles y el enlace a la ficha del producto.</p>
+<p class="valida"><b>Dónde se valida:</b> La página web de la tienda en el momento de la prueba: precio y colores iguales.</p>
+<div class="marca"><span>☐ Cumple</span><span>☐ No cumple</span><span>☐ Pendiente</span><span>☐ Bloqueado por insumo</span><span class="linea">Notas:</span></div>
+</div>
+<div class="fila P">
+<div class="cab"><span class="id">VEN-01.2</span><span class="badge P">Parcial</span><span class="mod">REQ-01 · Catálogo</span><span class="quien">Ana</span></div>
+<p class="req">Si el cliente no nombra un producto, pregunta el uso antes de recomendar.</p>
+<p class="sub">Cómo probar</p><ol><li>Escriba: <span class="msg">/reset</span></li><li>Escriba: <span class="msg">Busco una bici para ir al trabajo, ¿qué me recomienda?</span></li></ol>
+<p class="sub">Qué debe pasar</p><p class="espera">Pregunta el uso o la distancia antes de sugerir modelos.</p>
+<p class="hoy"><b>Hoy:</b> Lista modelos de la categoría; todavía no siempre pregunta el uso antes de recomendar.</p>
+<div class="marca"><span>☐ Cumple</span><span>☐ No cumple</span><span>☐ Pendiente</span><span>☐ Bloqueado por insumo</span><span class="linea">Notas:</span></div>
+</div>
+<div class="fila F">
+<div class="cab"><span class="id">VEN-02.1</span><span class="badge F">Funciona</span><span class="mod">REQ-02 · Prospectos</span><span class="quien">Luis</span></div>
+<p class="req">Pide en un solo mensaje nombre, correo y ciudad, y crea el prospecto en el CRM.</p>
+<p class="sub">Cómo probar</p><p class="lead">Desde el celular de <b>Luis</b>:</p><ol><li>Escriba: <span class="msg">/reset</span></li><li>Escriba: <span class="msg">Quiero comprar la Urbana 300, ¿me contacta un asesor?</span></li><li>Cuando le pida sus datos, escriba: <span class="msg">Luis Prueba, luis+1@ejemplo.com, Monterrey</span></li></ol>
+<p class="sub">Qué debe pasar</p><p class="espera">Pide en un solo mensaje nombre, correo y ciudad, confirma que lo contactan a este número y crea el prospecto.</p>
+<p class="valida"><b>Dónde se valida:</b> <a href="https://panel.ejemplo.com/prospectos">Ventas → Prospectos</a>: la tarjeta de «Luis Prueba» con semáforo verde.</p>
+<p class="nota">/reset no borra el prospecto del CRM: use un correo distinto en cada prueba.</p>
+<div class="marca"><span>☐ Cumple</span><span>☐ No cumple</span><span>☐ Pendiente</span><span>☐ Bloqueado por insumo</span><span class="linea">Notas:</span></div>
+</div>
+<div class="fila P">
+<div class="cab"><span class="id">VEN-02.2</span><span class="badge P">Parcial</span><span class="mod">REQ-02 · Prospectos</span><span class="quien">Luis</span></div>
+<p class="req">No vuelve a pedir datos que el cliente ya dio en la conversación.</p>
+<p class="sub">Cómo probar</p><ol><li>En la conversación de VEN-02.1.</li></ol>
+<p class="sub">Qué debe pasar</p><p class="espera">No vuelve a pedir datos que ya tiene.</p>
+<p class="hoy"><b>Hoy:</b> Reutiliza el teléfono de la conversación; todavía no busca en el CRM antes de preguntar.</p>
+<div class="marca"><span>☐ Cumple</span><span>☐ No cumple</span><span>☐ Pendiente</span><span>☐ Bloqueado por insumo</span><span class="linea">Notas:</span></div>
+</div>
+<h2>2. En el panel <small>(2)</small></h2>
+<p class="bloque-intro">Con su usuario del panel.</p>
+<div class="fila F">
+<div class="cab"><span class="id">VEN-04.1</span><span class="badge F">Funciona</span><span class="mod">REQ-04 · Panel</span><span class="quien">Supervisión</span></div>
+<p class="req">El panel muestra los prospectos del día con su semáforo de atención.</p>
+<p class="sub">Cómo probar</p><ol><li>Abra <a href="https://panel.ejemplo.com/prospectos">Ventas → Prospectos</a>.</li></ol>
+<p class="sub">Qué debe pasar</p><p class="espera">Aparecen los prospectos del día con semáforo: verde (atendido), amarillo (menos de 2 h), rojo (más de 2 h).</p>
+<div class="marca"><span>☐ Cumple</span><span>☐ No cumple</span><span>☐ Pendiente</span><span>☐ Bloqueado por insumo</span><span class="linea">Notas:</span></div>
+</div>
+<div class="fila N">
+<div class="cab"><span class="id">VEN-04.2</span><span class="badge N">No funciona</span><span class="mod">REQ-04 · Panel</span><span class="quien">Supervisión</span></div>
+<p class="req">El asesor reasigna un prospecto a otro asesor desde el panel.</p>
+<p class="sub">Cómo probar</p><ol><li>Abra <a href="https://panel.ejemplo.com/prospectos">Ventas → Prospectos</a>.</li><li>Abra la tarjeta de «Luis Prueba» y elija <b>Reasignar</b>.</li></ol>
+<p class="sub">Qué debe pasar</p><p class="espera">El prospecto pasa al asesor elegido y le llega el aviso.</p>
+<p class="hoy"><b>Hoy:</b> El botón todavía no guarda el cambio; queda corregido antes de la sesión.</p>
+<div class="marca"><span>☐ Cumple</span><span>☐ No cumple</span><span>☐ Pendiente</span><span>☐ Bloqueado por insumo</span><span class="linea">Notas:</span></div>
+</div>
+<h2>3. Listos antes de la sesión <small>(1)</small></h2><p class="bloque-intro">Los estamos terminando. Antes de la sesión les enviamos esta guía actualizada con los pasos para probarlos.</p><table class="pend"><thead><tr><th>ID</th><th>Requerimiento</th><th>Qué se entrega</th></tr></thead><tbody><tr><td class="nowrap"><b>VEN-03.2</b></td><td>Calcula la mensualidad aproximada según plazo y enganche.</td><td>Cálculo de mensualidad por plazo y enganche, con la tabla de tasas vigente.</td></tr></tbody></table>
+<h2>4. Segunda entrega <small>(2)</small></h2><p class="bloque-intro">Se entregan a las dos semanas de uso, sobre los datos que se generen en las pruebas.</p><table class="pend"><thead><tr><th>ID</th><th>Requerimiento</th><th>Qué se entrega</th></tr></thead><tbody><tr><td class="nowrap"><b>VEN-05.1</b></td><td>Reporte semanal de conversaciones y prospectos por canal.</td><td>Reporte semanal por canal.</td></tr><tr><td class="nowrap"><b>VEN-05.2</b></td><td>Reporte mensual de conversión por asesor.</td><td>Reporte mensual de conversión por asesor.</td></tr></tbody></table>
+<h2>5. Esperan un dato o una decisión <small>(1)</small></h2><p class="bloque-intro">No es desarrollo pendiente: cada uno espera un archivo, un dato o una decisión. En cuanto llegue, se resuelve en horas o pocos días. En la matriz se marcan como <b>Bloqueado por insumo</b>.</p><table class="pend"><thead><tr><th>ID</th><th>Requerimiento</th><th>Qué necesitamos</th><th>Quién</th></tr></thead><tbody><tr><td class="nowrap"><b>VEN-03.1</b></td><td>Explica los planes de pago vigentes con sus requisitos.</td><td>Lista de planes de pago vigentes con sus requisitos.</td><td class="nowrap">Finanzas</td></tr></tbody></table>
+<h2>6. Ya validados <small>(1)</small></h2><p class="bloque-intro">Ya se marcaron como <b>Cumple</b> en la matriz. No hace falta repetirlos.</p><table class="pend"><thead><tr><th>ID</th><th>Requerimiento</th></tr></thead><tbody><tr><td class="nowrap"><b>VEN-01.3</b></td><td>No compromete disponibilidad de inventario: indica que la confirma un asesor.</td></tr></tbody></table><h2>Aprobaciones</h2><table class="tel firmas"><tr><th>Nombre</th><th>Rol</th><th>Firma</th><th>Fecha</th></tr><tr><td>Nombre Apellido</td><td>Dueña del proyecto (cliente)</td><td></td><td></td></tr><tr><td>Nombre Apellido</td><td>Gestor del proyecto (cliente)</td><td></td><td></td></tr><tr><td>Nombre Apellido</td><td>Gestor del proyecto (proveedor)</td><td></td><td></td></tr></table></body></html>

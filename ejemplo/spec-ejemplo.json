@@ -1,0 +1,95 @@
+{
+	"proyecto": "Asistente Tienda Ejemplo",
+	"area": "Ventas",
+	"emisor": "Proveedor Ejemplo",
+	"fecha": "10 de noviembre de 2026",
+	"fecha_iso": "2026-11-10",
+	"matriz": "matriz-ejemplo.xlsx",
+	"prefijo": "VEN-",
+	"hojas": "dentro",
+	"panel": "https://panel.ejemplo.com",
+	"salida": "salida",
+	"intro_extra": [
+		"<b>Empezar de cero:</b> antes de cada requerimiento que lo indique, escriba `/reset`. El asistente olvida la conversación anterior.",
+		"<b>Datos de prueba:</b> use un correo distinto en cada prospecto nuevo (ana+1@ejemplo.com, ana+2@ejemplo.com…)."
+	],
+	"secciones": [
+		{
+			"titulo": "Por WhatsApp, como cliente",
+			"intro": "Desde su celular, escriba al WhatsApp del asistente como si fuera un cliente.",
+			"requerimientos": {
+				"VEN-01.1": {
+					"estado": "F",
+					"quien": "Ana",
+					"lead": "Desde el celular de <b>Ana</b>, por WhatsApp al asistente:",
+					"pasos": [{"escribir": "/reset"}, {"escribir": "Hola, ¿cuánto cuesta la bicicleta Urbana 300?"}],
+					"espera": "Da el precio de referencia, los colores disponibles y el enlace a la ficha del producto.",
+					"valida": "La página web de la tienda en el momento de la prueba: precio y colores iguales."
+				},
+				"VEN-01.2": {
+					"estado": "P",
+					"quien": "Ana",
+					"pasos": [{"escribir": "/reset"}, {"escribir": "Busco una bici para ir al trabajo, ¿qué me recomienda?"}],
+					"espera": "Pregunta el uso o la distancia antes de sugerir modelos.",
+					"hoy": "Lista modelos de la categoría; todavía no siempre pregunta el uso antes de recomendar."
+				},
+				"VEN-02.1": {
+					"estado": "F",
+					"quien": "Luis",
+					"lead": "Desde el celular de <b>Luis</b>:",
+					"pasos": [
+						{"escribir": "/reset"},
+						{"escribir": "Quiero comprar la Urbana 300, ¿me contacta un asesor?"},
+						"Cuando le pida sus datos, escriba: `Luis Prueba, luis+1@ejemplo.com, Monterrey`"
+					],
+					"espera": "Pide en un solo mensaje nombre, correo y ciudad, confirma que lo contactan a este número y crea el prospecto.",
+					"valida": "<a href=\"{{panel}}/prospectos\">Ventas → Prospectos</a>: la tarjeta de «Luis Prueba» con semáforo verde.",
+					"nota": "/reset no borra el prospecto del CRM: use un correo distinto en cada prueba."
+				},
+				"VEN-02.2": {
+					"estado": "P",
+					"quien": "Luis",
+					"pasos": ["En la conversación de VEN-02.1."],
+					"espera": "No vuelve a pedir datos que ya tiene.",
+					"hoy": "Reutiliza el teléfono de la conversación; todavía no busca en el CRM antes de preguntar."
+				}
+			}
+		},
+		{
+			"titulo": "En el panel",
+			"intro": "Con su usuario del panel.",
+			"requerimientos": {
+				"VEN-04.1": {
+					"estado": "F",
+					"quien": "Supervisión",
+					"pasos": [{"abrir": "/prospectos", "texto": "Ventas → Prospectos"}],
+					"espera": "Aparecen los prospectos del día con semáforo: verde (atendido), amarillo (menos de 2 h), rojo (más de 2 h)."
+				},
+				"VEN-04.2": {
+					"estado": "N",
+					"quien": "Supervisión",
+					"pasos": [{"abrir": "/prospectos", "texto": "Ventas → Prospectos"}, "Abra la tarjeta de «Luis Prueba» y elija <b>Reasignar</b>."],
+					"espera": "El prospecto pasa al asesor elegido y le llega el aviso.",
+					"hoy": "El botón todavía no guarda el cambio; queda corregido antes de la sesión."
+				}
+			}
+		}
+	],
+	"entrega": {
+		"VEN-03.2": "Cálculo de mensualidad por plazo y enganche, con la tabla de tasas vigente."
+	},
+	"segunda": {
+		"VEN-05.1": "Reporte semanal por canal.",
+		"VEN-05.2": "Reporte mensual de conversión por asesor."
+	},
+	"segunda_cuando": "a las dos semanas de uso",
+	"insumo": {
+		"VEN-03.1": ["Lista de planes de pago vigentes con sus requisitos.", "Finanzas"]
+	},
+	"validados": ["VEN-01.3"],
+	"aprobadores": [
+		["Nombre Apellido", "Dueña del proyecto (cliente)"],
+		["Nombre Apellido", "Gestor del proyecto (cliente)"],
+		["Nombre Apellido", "Gestor del proyecto (proveedor)"]
+	]
+}

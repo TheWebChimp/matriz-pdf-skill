@@ -1,0 +1,11 @@
+{
+	"name": "matriz-pdf",
+	"version": "1.0.0",
+	"description": "Guía de prueba en PDF de una matriz de requerimientos (.xlsx), con estado por requerimiento, pasos para probar y matriz de respuesta.",
+	"author": {
+		"name": "TheWebChimp"
+	},
+	"repository": "https://github.com/TheWebChimp/matriz-pdf-skill",
+	"license": "MIT",
+	"keywords": ["matriz", "requerimientos", "uat", "pdf", "guia-de-prueba"]
+}
